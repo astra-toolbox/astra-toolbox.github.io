@@ -70,11 +70,12 @@ Latest News
 
 * Add ``direct_FP`` / ``direct_BP`` to ``astra.projector`` and ``astra.projector3d`` modules.
 
-  This allows for using ASTRA projectors directly on DLPack arrays, without creating an
-  ASTRA data or algorithm objects. See `2D Projectors <docs/proj2d.html#direct-fp-direct-bp>`_
-  and `3D Projectors <docs/proj3d.html#direct-fp-direct-bp>`_ docs for more information.
+  This allows for using ASTRA projectors directly on DLPack arrays, avoiding the
+  overhead of creating intermediate ASTRA data and algorithm objects. See `2D Projectors
+  <docs/proj2d.html#direct-fp-direct-bp>`_ and `3D Projectors
+  <docs/proj3d.html#direct-fp-direct-bp>`_ docs for more information.
 
-* Add experimental support for ROCm/HIP tensors in "direct" and "link" functionality
+* Add experimental support for AMD ROCm/HIP tensors in "direct" and "link" functionality
 * Major internal refactoring of data management and CUDA subsystems
 * Fix memory leaks in several places
 * Fix the crash in fanflat BP_CUDA with more than 2560 angles
