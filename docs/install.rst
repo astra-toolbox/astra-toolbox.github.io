@@ -30,17 +30,17 @@ installed from conda-forge using:
    conda install -c conda-forge astra-toolbox=*=py*
 
 
-Linux, using pip for Python packages
-------------------------------------
+Windows/Linux, using pip for Python packages
+--------------------------------------------
 
-Requirements: Python environment with 64 bit Python 3.9-3.13.
+Requirements: Python environment with 64 bit Python 3.10-3.14.
 
 .. code-block:: bash
 
    pip install astra-toolbox
 
-Note that, unlike conda packages, we only provide packages built for Linux platform, and only with
-a single reasonably recent version of CUDA toolkit. These packages depend on PyPI CUDA distribution
+Note that, unlike our conda packages, we only provide PyPI packages for
+a single reasonably recent version of CUDA toolkit. These packages depend on the PyPI CUDA distribution
 provided by NVIDIA.
 
 
