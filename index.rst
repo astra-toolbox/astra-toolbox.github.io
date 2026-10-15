@@ -40,10 +40,16 @@ Install
 
          conda install -c astra-toolbox -c nvidia astra-toolbox
 
+      .. warning::
+         CUDA 13 packages no longer support GTX 9* and 10* GPUs. Make sure to use CUDA 12 packages for them.
+
    .. group-tab:: Python (conda-forge)
       .. code-block:: bash
 
          conda install -c conda-forge astra-toolbox
+
+      .. warning::
+         CUDA 13 packages no longer support GTX 9* and 10* GPUs. Make sure to use CUDA 12 packages for them.
 
    .. group-tab:: Python (pip)
       .. code-block:: bash
