@@ -63,7 +63,7 @@ environment with a full set of dependencies can be created with:
 
 .. code-block:: bash
 
-   conda create -n astra-build automake libtool gxx_linux-64 cuda-minimal-build libcufft-dev python cython scipy -c conda-forge
+   conda create -n astra-build automake libtool gxx cuda-minimal-build libcufft-dev python cython scipy -c conda-forge
 
 You can then do ``conda activate astra-build`` and use ``--with-cuda=$CONDA_PREFIX`` in the build
 configuration.
