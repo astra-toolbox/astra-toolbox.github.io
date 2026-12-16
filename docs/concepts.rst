@@ -60,8 +60,8 @@ commands.
       projection_data = np.random.rand(180, 256)
 
       # Create ASTRA data object from NumPy arrays
-      volume_data_id = astra.data2d.create('-vol', volume_geometry, data)
-      projection_data_id = astra.data2d.create('-sino', volume_geometry, data)
+      volume_data_id = astra.data2d.create('-vol', volume_geometry, volume_data)
+      projection_data_id = astra.data2d.create('-sino', projection_geometry, projection_data)
 
       # Delete ASTRA data objects using their unique IDs
       astra.data2d.delete(volume_data_id)
