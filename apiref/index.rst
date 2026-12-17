@@ -6,6 +6,7 @@ Python API reference
    data2d
    data3d
    projector
+   projector3d
    algorithm
    matrix
    creators
