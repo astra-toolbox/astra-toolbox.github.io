@@ -246,11 +246,6 @@ CUDA toolkit of desired version(s).
 
    conda build -c nvidia --test C:\tools\miniconda3\conda-bld\win-64\libastra*.tar.bz2
 
-Local installation
-^^^^^^^^^^^^^^^^^^
-
-The built packages can be installed locally using ``conda install astra-toolbox -c nvidia -c local``.
-
 
 Testing your installation
 -------------------------
