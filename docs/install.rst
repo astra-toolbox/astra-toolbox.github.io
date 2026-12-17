@@ -4,7 +4,7 @@ Installation instructions
 Windows/Linux, using conda for Python packages
 ----------------------------------------------
 
-Requirements: `conda <https://conda.io/>`__ Python environment, with 64-bit Python 3.9-3.13.
+Requirements: `conda <https://conda.io/>`__ Python environment, with 64-bit Python 3.11-3.15.
 
 .. warning::
    CUDA 13 packages no longer support GTX 9* and 10* GPUs. Make sure to use CUDA 12
@@ -37,7 +37,7 @@ installed from conda-forge using:
 Windows/Linux, using pip for Python packages
 --------------------------------------------
 
-Requirements: Python environment with 64-bit Python 3.10-3.14.
+Requirements: Python environment with 64-bit Python 3.11-3.15.
 
 .. code-block:: bash
 

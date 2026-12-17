@@ -66,30 +66,31 @@ Install
 Latest News
 -----------
 
-2026-06-17: Version 2.5.0
+2026-12-17: Version 2.6.0
 ~~~~~~~~~~~~~~~~~~~~~~~~~
-* Add support for 2D projectors in DLPack functionality.
+* Speed up all 3D operations by a factor of 2-3 for medium to large data (excluding
+  data transfers to and from the GPU).
+* Reduce memory consumption of all 3D operations by approximately the size of the input
+  data (typically around 30%).
+* Fix performance regression in large-scale 3D FP (appeared in version 2.4.0).
+* Fix memory estimation with externally allocated GPU tensors. This enables automatic
+  splitting of such data when it doesn't fit in GPU memory.
+* Fix FDK overwriting externally allocated GPU inputs.
+* Fix incorrect weighting in ``SART_CUDA`` algorithm.
+* Add ``projection_shape`` and ``volume_shape`` utility functions to ``astra.projector``
+  and ``astra.projector3d``.
+* Add packages for Python 3.15, drop Python 3.10 packages
+* Deprecate various legacy functionalities that will be removed in ASTRA 3.0 release
+  next year:
 
-  This allows for zero-copy linking of CPU/GPU arrays from Python libraries supporting
-  the DLPack standard, including PyTorch, TensorFlow, CuPy and JAX. Previously, this was
-  only supported for 3D data.
-
-* Add ``direct_FP`` / ``direct_BP`` to ``astra.projector`` and ``astra.projector3d`` modules.
-
-  This allows for using ASTRA projectors directly on DLPack arrays, avoiding the
-  overhead of creating intermediate ASTRA data and algorithm objects. See `2D Projectors
-  <docs/proj2d.html#direct-fp-direct-bp>`_ and `3D Projectors
-  <docs/proj3d.html#direct-fp-direct-bp>`_ docs for more information.
-
-* Add experimental support for AMD ROCm/HIP tensors in "direct" and "link" functionality
-* Major internal refactoring of data management and CUDA subsystems
-* Fix memory leaks in several places
-* Fix the crash in fanflat BP_CUDA with more than 2560 angles
-* Add PyPI distribution for Windows
-* Add support for CUDA 13 and Visual Studio 2022 on Windows
-* Add support and distribution for free-threading Python version (Linux only)
-* Update set_gpu_index and other GPU selection options for multi-threading contexts
-* Fix building on modern macOS
+  - Using SciPy solvers with ``opTomo`` (use ``astra.scipy.ProjectionOperator`` instead)
+  - Python plugin support (use ``astra.solvers`` for implementations of SIRT and CGLS that
+    work with data larger than GPU memory)
+  - ``astra.matlab`` (use the corresponding astra submodules directly)
+  - ``astra.add_noise_to_sino`` (use ``astra.legacy_add_noise_to_sino`` for
+    reproducibility)
+  - ``UseMinConstraint`` and ``UseMaxConstraint`` options (use ``MinConstraint``
+    and ``MaxConstraint`` directly)
 
 `>>> More news <news.html>`_
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

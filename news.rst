@@ -1,6 +1,32 @@
 News
 ====
 
+2026-12-17: Version 2.6.0
+-------------------------
+* Speed up all 3D operations by a factor of 2-3 for medium to large data (excluding
+  data transfers to and from the GPU).
+* Reduce memory consumption of all 3D operations by approximately the size of the input
+  data (typically around 30%).
+* Fix performance regression in large-scale 3D FP (appeared in version 2.4.0).
+* Fix memory estimation with externally allocated GPU tensors. This enables automatic
+  splitting of such data when it doesn't fit in GPU memory.
+* Fix FDK overwriting externally allocated GPU inputs.
+* Fix incorrect weighting in ``SART_CUDA`` algorithm.
+* Add ``projection_shape`` and ``volume_shape`` utility functions to ``astra.projector``
+  and ``astra.projector3d``.
+* Add packages for Python 3.15, drop Python 3.10 packages
+* Deprecate various legacy functionalities that will be removed in ASTRA 3.0 release
+  next year:
+
+  - Using SciPy solvers with ``opTomo`` (use ``astra.scipy.ProjectionOperator`` instead)
+  - Python plugin support (use ``astra.solvers`` for implementations of SIRT and CGLS that
+    work with data larger than GPU memory)
+  - ``astra.matlab`` (use the corresponding astra submodules directly)
+  - ``astra.add_noise_to_sino`` (use ``astra.legacy_add_noise_to_sino`` for
+    reproducibility)
+  - ``UseMinConstraint`` and ``UseMaxConstraint`` options (use ``MinConstraint``
+    and ``MaxConstraint`` directly)
+
 2026-06-17: Version 2.5.0
 -------------------------
 * Add support for 2D projectors in DLPack functionality.
