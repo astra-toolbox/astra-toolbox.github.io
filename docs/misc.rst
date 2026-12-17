@@ -177,15 +177,14 @@ Masks
 Various reconstruction algorithms support binary projection data and
 reconstruction volume masks. These behave as follows.
 
-The projection data and reconstruction masks are specified in SinogramMask and
-ReconstructionMask, respectively. Each element of these masks must be either
-0.0 or 1.0.
+For algorithms that support these masks, set ``option.SinogramMaskId`` and
+``option.ReconstructionMaskId`` to the data object IDs of the projection and
+reconstruction masks, respectively. FP uses ``option.VolumeMaskId`` for the volume
+mask. Each mask element must be either 0.0 or 1.0.
 
-The projection data elements corresponding to locations with SinogramMask
-value 0.0 will be ignored during the reconstruction. Similarly,
-the reconstruction data elements corresponding to locations with
-ReconstructionMask value 0.0 will be ignored during the reconstruction, and
-their values will be preserved (mostly, see notes below).
+A zero in the projection mask excludes the corresponding measurement from the
+reconstruction. A zero in the reconstruction mask excludes the corresponding
+voxel and preserves its value, subject to the exceptions below.
 
 The algorithm will behave as if the rows and columns corresponding to the
 masked voxels and projection data elements have been removed from the
