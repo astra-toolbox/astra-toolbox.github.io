@@ -282,6 +282,27 @@ Instead, it accepts any CPU/CUDA arrays supporting `DLPack standard
   with any projector type including "cuda".
 
 
+volume_shape / projection_shape
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 2.6
+
+In Python, ``volume_shape`` returns ``(n_rows, n_cols)`` and ``projection_shape``
+returns ``(n_angles, det_count)``. One can use these shapes to allocate arrays for
+direct projection and backprojection:
+
+.. code-block:: python
+
+   import numpy as np
+
+   volume_array = np.ones(astra.projector.volume_shape(projector_id), dtype=np.float32)
+   projection_array = np.empty(
+       astra.projector.projection_shape(projector_id), dtype=np.float32
+   )
+   astra.projector.direct_FP(projector_id, volume_array, out=projection_array)
+   astra.projector.direct_BP(projector_id, projection_array, out=volume_array)
+
+
 matrix
 ~~~~~~
 

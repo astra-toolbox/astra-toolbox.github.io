@@ -106,6 +106,7 @@ Create a projector from a config object. This is called internally by
 `create_projector <#creation>`_, which is the recommended way to create projectors.
 
 
+
 direct_FP / direct_BP
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -129,6 +130,27 @@ Instead, it accepts any CPU/CUDA arrays supporting `DLPack standard
 .. note::
   Output projection/volume array can only be passed as an ``out`` keyword argument to
   avoid ambiguity.
+
+
+volume_shape / projection_shape
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. versionadded:: 2.6
+
+In Python, ``volume_shape`` returns ``(n_slices, n_rows, n_cols)`` and
+``projection_shape`` returns ``(det_row_count, n_angles, det_col_count)``. One can use
+these shapes to allocate arrays for direct projection and backprojection:
+
+.. code-block:: python
+
+   import numpy as np
+
+   volume_array = np.ones(astra.projector3d.volume_shape(projector_id), dtype=np.float32)
+   projection_array = np.empty(
+       astra.projector3d.projection_shape(projector_id), dtype=np.float32
+   )
+   astra.projector3d.direct_FP(projector_id, volume_array, out=projection_array)
+   astra.projector3d.direct_BP(projector_id, projection_array, out=volume_array)
 
 
 volume_geometry

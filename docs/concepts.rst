@@ -52,6 +52,11 @@ be manipulated with `astra.data2d/astra_mex_data2d <data2d.html>`_ and
 unique ID that can be used to refer to it in algorithms or data manipulation
 commands.
 
+.. versionadded:: 2.6
+
+   In Python, :func:`astra.astra.get_type` returns the type of an object given its ID,
+   or ``None`` if the ID is invalid.
+
 .. tabs::
   .. group-tab:: Python
     .. code-block:: python
