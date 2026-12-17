@@ -8,7 +8,7 @@ The internal state of the CGLS algorithm is **NOT** reset between
 contents of the projection data and reconstruction data astra_mex_data2d objects
 between these calls will produce undefined behavior.
 
-Supported geometries: parallel, parallel_vec, fanflat, fanflat_vec, matrix.
+Supported geometries: parallel, parallel_vec, fanflat, fanflat_vec, sparse_matrix.
 
 Configuration options
 ---------------------

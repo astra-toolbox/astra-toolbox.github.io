@@ -4,7 +4,7 @@ Installation instructions
 Windows/Linux, using conda for Python packages
 ----------------------------------------------
 
-Requirements: `conda <https://conda.io/>`__ Python environment, with 64 bit Python 3.9-3.13.
+Requirements: `conda <https://conda.io/>`__ Python environment, with 64-bit Python 3.9-3.13.
 
 We provide packages for the ASTRA Toolbox in the ``astra-toolbox`` channel for the conda package
 manager. We depend on CUDA packages available from the ``nvidia`` channel. To install ASTRA into
@@ -33,14 +33,14 @@ installed from conda-forge using:
 Windows/Linux, using pip for Python packages
 --------------------------------------------
 
-Requirements: Python environment with 64 bit Python 3.10-3.14.
+Requirements: Python environment with 64-bit Python 3.10-3.14.
 
 .. code-block:: bash
 
    pip install astra-toolbox
 
 Note that, unlike our conda packages, we only provide PyPI packages for
-a single reasonably recent version of CUDA toolkit. These packages depend on the PyPI CUDA distribution
+a single reasonably recent version of the CUDA Toolkit. These packages depend on the PyPI CUDA distribution
 provided by NVIDIA.
 
 
@@ -88,7 +88,7 @@ Add $HOME/astra/matlab and its subdirectories (tools, mex) to your MATLAB path.
 
 If you want to build the Octave interface instead of the MATLAB interface, specify
 ``--enable-octave`` instead of ``--with-matlab=...``. The Octave files will be installed into
-$HOME/astra/octave . On some Linux distributions building the Astra Octave interface will require
+``$HOME/astra/octave``. On some Linux distributions building the ASTRA Octave interface will require
 the Octave development package to be installed (e.g., liboctave-dev on Ubuntu).
 
 .. note ::
@@ -102,7 +102,7 @@ the Octave development package to be installed (e.g., liboctave-dev on Ubuntu).
 For Python
 ^^^^^^^^^^
 
-Additional requirements: Python (3.x), setuptools, Cython, scipy
+Additional requirements: Python (3.x), setuptools, Cython, SciPy
 
 .. code-block:: bash
 
@@ -114,7 +114,7 @@ Additional requirements: Python (3.x), setuptools, Cython, scipy
    make
    make install
 
-This will install Astra into your current Python environment.
+This will install ASTRA into your current Python environment.
 
 As a C++ library
 ^^^^^^^^^^^^^^^^
@@ -127,7 +127,7 @@ As a C++ library
    make
    make install-dev
 
-This will install the Astra library and C++ headers.
+This will install the ASTRA library and C++ headers.
 
 
 macOS, from source
@@ -156,7 +156,7 @@ For Python
 Note that macOS (Apple Silicon) packages are available from `conda-forge
 <https://conda-forge.org/>`__ distribution of ASTRA.
 
-Additional requirements: Python (3.x), pip, setuptools, Cython, scipy
+Additional requirements: Python (3.x), pip, setuptools, Cython, SciPy
 
 .. code-block:: bash
 
@@ -173,7 +173,7 @@ Windows, from source using Visual Studio 2017
 ---------------------------------------------
 
 Requirements: Visual Studio 2017 (full or community), CUDA (11.0 or higher), MATLAB (R2012a or
-higher) and/or Python 3.x + setuptools + Cython + scipy.
+higher) and/or Python 3.x + setuptools + Cython + SciPy.
 
 Using the Visual Studio IDE:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -193,8 +193,8 @@ Using .bat scripts in ``build\msvc``:
 1. Edit build_env.bat and set up the correct library versions and paths.
 
 2. -  For MATLAB: Run build_matlab.bat. The .dll and .mexw64 files will be in
-      ``build\msvc\bin\x64\Release_Cuda``.
-   -  For Python: Run build_python3.bat. This will produce a Wheel file in ``python\dist``
+      ``build\msvc\bin\x64\Release_CUDA``.
+   -  For Python: Run build_python3.bat. This will produce a wheel file in the ``python\dist``
       directory, which can be installed using pip.
 
 

@@ -24,7 +24,7 @@ Creation
 
       id = astra_create_projector(projector_type, proj_geom, vol_geom);
 
-This function is a wrapper around :ref:`create <create-projector-2d>` method with a more
+This function is a wrapper around the :ref:`create <create-projector-2d>` method with a more
 convenient interface.
 
 The allocated object can be freed after use with a call to:
@@ -195,8 +195,8 @@ projector type accelerated using GPU/CUDA. It can be used with parallel, paralle
 fanflat and fanflat_vec projection geometries.
 
 The "cuda" projector type supports additional options that can be specified in the
-``options`` field in the config passed to the :ref:`create <create-projector>` method,
-or as ``options`` argument to the `create_projector <#creation>`_ function:
+``options`` field in the config passed to the :ref:`create <create-projector-2d>` method,
+or as the ``options`` argument to the `create_projector <#creation>`_ function:
 
 .. list-table::
    :header-rows: 1
@@ -205,14 +205,14 @@ or as ``options`` argument to the `create_projector <#creation>`_ function:
      - Description
 
    * - *VoxelSuperSampling*
-     - Each voxel in the volume will be subdivided by this factor along each
-       dimension. This should only be used if voxels in the volume are
+     - Each pixel in the volume will be subdivided by this factor along each
+       dimension. This should only be used if pixels in the volume are
        larger than the detector pixels (default: 1).
 
    * - *DetectorSuperSampling*
      - Each detector pixel in the projection will be subdivided by this factor along
        each dimension. This should only be used if detector pixels are larger than the
-       voxels in the volume (default: 1).
+       pixels in the volume (default: 1).
 
    * - *GPUIndex*
      - The index of the GPU to use (default: 0).
@@ -370,7 +370,7 @@ is_cuda
 
       c = astra_mex_projector('is_cuda', id);
 
-Return if the the projector is a CUDA projector.
+Return whether the projector is a CUDA projector.
 
 
 delete

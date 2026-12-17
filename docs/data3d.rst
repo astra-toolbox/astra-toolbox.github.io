@@ -334,7 +334,7 @@ array, effectively behaving the same as a MATLAB assignment
 A is changed inside MATLAB, a copy will be made and the changes to A will not
 be visible to this data object.
 
-The data object's read-only state is not enforced by the astra toolbox. Using
+The data object's read-only state is not enforced by the ASTRA Toolbox. Using
 it as output for algorithms is allowed, but the exact effects depend on
 MATLAB's internal reference counting mechanics.
 
@@ -352,4 +352,4 @@ be visible in MATLAB.
 
 If the passed array is modified in MATLAB, this link is broken (by MATLAB's
 reference counting mechanism), and the changes will not be visible to
-the astra data object.
+the ASTRA data object.

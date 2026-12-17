@@ -29,7 +29,7 @@ available for FP3D_CUDA, BP3D_CUDA and FDK_CUDA algorithms.
 
 .. tip::
 
-  Other GPU libraries, such as PyTorch, often allocate more GPU memory then
+  Other GPU libraries, such as PyTorch, often allocate more GPU memory than
   they actually need to speed up computations. This significantly reduces the memory
   available to ASTRA, and usually it's a good idea to shrink the memory pool on the
   external library side (e.g. with ``torch.cuda.empty_cache``) before calling ASTRA if you
@@ -85,7 +85,7 @@ computation. To do that, you can define the desired set of GPUs to be used:
   In `multithreading`_ contexts (Python), the GPU indices will be
   set globally (only) when specifying multiple indices, so it cannot be used to
   reliably restrict a thread to a given set of GPUs. If this is required, you can
-  pass the set of GPUs as an option when creating the Astra projector or
+  pass the set of GPUs as an option when creating the ASTRA projector or
   algorithm object.
 
 
@@ -93,8 +93,8 @@ computation. To do that, you can define the desired set of GPUs to be used:
 Multithreading
 --------------
 
-In Python, Astra supports concurrent execution of its algorithms in multiple threads. This
-is enabled by Astra dropping the Python global interpreter lock while executing an Astra algorithm.
+In Python, ASTRA supports concurrent execution of its algorithms in multiple threads. This
+is enabled by ASTRA dropping the Python global interpreter lock while executing an ASTRA algorithm.
 This functionality is useful to process different inputs on different GPUs simultaneously.
 Another use case is processing data blocks on the *same* GPU in parallel, which is useful
 when a single ASTRA call under-utilizes the GPU. For instance, here is how one can
@@ -149,9 +149,9 @@ Python free threading
 
 Since Python 3.13, there is a separate Python interpreter that disables the global interpreter lock, called
 `free threading <https://docs.python.org/3/howto/free-threading-python.html>`_.
-Astra supports this mode, and most Astra functions are thread-safe.
+ASTRA supports this mode, and most ASTRA functions are thread-safe.
 
-There are two exceptions to the thread-safety of Astra calls: setting logging
+There are two exceptions to the thread-safety of ASTRA calls: setting logging
 parameters via the astra.log module is not thread-safe, and neither is
 :ref:`passing multiple GPU indices to astra.set_gpu_index <set-multi-gpu>`.
 
@@ -211,9 +211,9 @@ ASTRA configuration structure
 
       cfg = astra_struct('NAME');
 
-This is the basic script to create a configuration struct for many astra objects.
+This is the basic script to create a configuration struct for many ASTRA objects.
 The returned struct is usually filled with more options after creating it, and then
-passed to astra functions such as
+passed to ASTRA functions such as
 
 .. tabs::
   .. group-tab:: Python
@@ -236,8 +236,8 @@ support.
 Projection matrix objects
 -------------------------
 
-Matrix objects can be created by the ASTRA toolbox to obtain explicit weight
-matrices (see `here <proj2d.html#api>`_), or you can define them yourself for
+Matrix objects can be created by the ASTRA Toolbox to obtain explicit weight
+matrices (see `here <proj2d.html#matrix>`_), or you can define them yourself for
 use with the ``sparse_matrix`` projection geometry. Matrix objects can be
 manipulated using the following commands:
 
@@ -255,10 +255,10 @@ create
 
       id = astra_mex_matrix('create', S);
 
+Create an ASTRA sparse matrix object from a Python sparse matrix of type scipy.sparse.csr_matrix or a MATLAB sparse matrix.
+
 get
 ~~~
-
-Create an ASTRA sparse matrix object from a Python sparse matrix of type scipy.sparse.csr_matrix or a MATLAB sparse matrix.
 
 .. tabs::
   .. group-tab:: Python
@@ -288,7 +288,7 @@ get_size
 
       s = astra_mex_matrix('get_size', id);
 
-Get the size (rows,columns) of the sparse matrix object.
+Get the size (rows, columns) of the sparse matrix object.
 
 
 store

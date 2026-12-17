@@ -48,7 +48,7 @@ Data
 Data in ASTRA Toolbox is represented by objects separate from Python/MATLAB, and
 come in four varieties: 2D/3D volume data, and 2D/3D projection data. They can
 be manipulated with `astra.data2d/astra_mex_data2d <data2d.html>`_ and
-`astra.data3d/astra_mex_data3d <data2d.html>`_ commands. Each data object has a
+`astra.data3d/astra_mex_data3d <data3d.html>`_ commands. Each data object has a
 unique ID that can be used to refer to it in algorithms or data manipulation
 commands.
 

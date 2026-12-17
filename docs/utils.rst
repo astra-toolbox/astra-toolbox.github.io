@@ -18,7 +18,7 @@ Create sinogram
       [id, sinogram] = astra_create_sino(data, projector_id);
 
 Compute a sinogram from a 2D volume using the given projector.
-See the `documentation <proj2d.html>`_` for details on projectors.
+See the `documentation <proj2d.html>`_ for details on projectors.
 The projector_id may be for either a CPU or a GPU/CUDA projector.
 
 The input may either be an `astra.data2d/astra_mex_data2d <data2d.html>`_ ID for
@@ -50,7 +50,7 @@ Create backprojection
       [id, volume] = astra_create_backprojection(data, projector_id);
 
 Compute a backprojection of a 2D sinogram using the given projector.
-See the `documentation <proj2d.html>`_` for details on projectors.
+See the `documentation <proj2d.html>`_ for details on projectors.
 The projector_id may be for either a CPU or a GPU/CUDA projector.
 
 The input may either be an `astra.data2d/astra_mex_data2d <data2d.html>`_ ID for
@@ -126,7 +126,7 @@ Create 3D sinogram (CUDA)
   .. group-tab:: Python
     .. code-block:: python
 
-      id, volume = astra.create_sino3d_gpu(data, proj_geom, vol_geom)
+      id, projdata = astra.create_sino3d_gpu(data, proj_geom, vol_geom)
       id = astra.create_sino3d_gpu(data, proj_geom, vol_geom, returnData=False)
 
   .. group-tab:: MATLAB
@@ -164,7 +164,7 @@ Create 3D backprojection (CUDA)
     .. code-block:: matlab
 
       id = astra_create_backprojection3d_cuda(data, proj_geom, vol_geom);
-      [id, volume] = astra_create_backprojection(data, proj_geom, vol_geom);
+      [id, volume] = astra_create_backprojection3d_cuda(data, proj_geom, vol_geom);
 
 Compute a backprojection of 3D projection data and the given geometry, using
 a GPU.
@@ -223,7 +223,7 @@ For 2D geometries, the argument factor is a single float specifying the
 distance to shift the detector (measured in detector pixels).
 For 3D geometries, factor is a pair of floats specifying the horizontal
 resp. vertical distances to shift the detector. If only a single float is
-specified, this is treated as an horizontal shift.
+specified, this is treated as a horizontal shift.
 
 Get geometry size
 -----------------

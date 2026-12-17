@@ -2,7 +2,7 @@
 =============
 
 Projectors define the parameters of the forward and backward projection operations. In
-3D algorithms, only "cuda3d" (accelerated linear/Joseph/slice-interpolated) projector
+3D algorithms, only the "cuda3d" (accelerated linear/Joseph/slice-interpolated) projector
 type is supported.
 
 Creation
@@ -47,8 +47,8 @@ Configuration options
 - ``matched_bp`` : In the backprojection, use the kernel producing the exact adjoint of the forward projection; slower and only available for 'cyl_cone_vec' geometry at the moment.
 
 
-Additional options that can by specified in the ``options`` field in the config passed
-to the :ref:`create <create-projector>` method, or as ``options`` argument to the
+Additional options that can be specified in the ``options`` field in the config passed
+to the :ref:`create <create-projector>` method, or as the ``options`` argument to the
 `create_projector <#creation>`_ function:
 
 .. list-table::

@@ -1,9 +1,9 @@
 ART
 ===
 
-This is a CPU implementation of the Iterative Reconstruction Technique (ART) for 2D data sets. It takes projection data and an initial reconstruction as input, and returns the reconstruction after a specified number of ART iterations. Each iteration of ART consists of an FP and BP of one single projection ray. The order of the rays can be specified.
+This is a CPU implementation of the Algebraic Reconstruction Technique (ART) for 2D data sets. It takes projection data and an initial reconstruction as input, and returns the reconstruction after a specified number of ART iterations. Each iteration of ART consists of an FP and BP of one single projection ray. The order of the rays can be specified.
 
-Supported geometries: parallel, parallel_vec, fanflat, fanflat_vec, matrix.
+Supported geometries: parallel, parallel_vec, fanflat, fanflat_vec, sparse_matrix.
 
 Configuration options
 ---------------------
@@ -25,12 +25,12 @@ Configuration options
       content of this when starting ART is used as the initial reconstruction.
 
   * - *option.RayOrder*
-    - This specifies the order in which the projections are used. Possible
+    - This specifies the order in which the rays are used. Possible
       values are: 'sequential' (default) and 'custom'. If 'custom' is specified,
       the option.RayOrderList is required.
 
   * - *option.RayOrderList*
-    - Required if option.RayOrder = 'custom', ignored otherwise. An 1D array
+    - Required if option.RayOrder = 'custom', ignored otherwise. A 1D array
       of alternating zero-based projection and detector indices, one pair per ray.
 
   * - *option.MinConstraint*
@@ -81,7 +81,7 @@ Example
       cfg['ProjectorId'] = projector_id
       cfg['ProjectionDataId'] = sinogram_id
       cfg['ReconstructionDataId'] = recon_id
-      cfg['option'] = {'RayOrder':  'custom'}
+      cfg['option'] = {'RayOrder': 'custom'}
       # Set ray order to a random permutation
       full_ray_list = np.stack(np.meshgrid(range(N_ANGLES), range(N))).reshape(2, -1).T
       cfg['option']['RayOrderList'] = np.random.permutation(full_ray_list).flatten()

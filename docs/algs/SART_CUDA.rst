@@ -27,7 +27,7 @@ Configuration options
       specified, the option.ProjectionOrderList is required.
 
   * - *option.ProjectionOrderList*
-    - Required if option.ProjectionOrder = 'custom', ignored otherwise. An 1D
+    - Required if option.ProjectionOrder = 'custom', ignored otherwise. A 1D
       array containing the custom order in which the projections are used.
 
   * - *option.MinConstraint*

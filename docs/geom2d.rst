@@ -47,7 +47,7 @@ columns along the X axis):
 
       vol_geom = astra_create_vol_geom(n_rows, n_cols, min_x, max_x, min_y, max_y);
 
-This can be used to control the voxel size, including specifying anisotropic voxels.
+This can be used to control the pixel size, including specifying anisotropic pixels.
 
 .. warning::
 
