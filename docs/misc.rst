@@ -25,12 +25,7 @@ Working with large data
 
 In case the data size is so large that it doesn't fit into the GPU memory, ASTRA will
 automatically split and process the data in subsets. This functionality is only
-available for FP3D, BP3D and FDK algorithms.
-
-.. warning::
-
-  At the moment, if the input/output data is a `linked <data3d.html#link>`_
-  GPU tensor, the automatic splitting will not work correctly.
+available for FP3D_CUDA, BP3D_CUDA and FDK_CUDA algorithms.
 
 .. tip::
 
@@ -81,7 +76,7 @@ computation. To do that, you can define the desired set of GPUs to be used:
 
 .. warning::
 
-  At the moment, only FP3D, BP3D and FDK algorithms support this
+  At the moment, only FP3D_CUDA, BP3D_CUDA and FDK_CUDA algorithms support this
   functionality. For the rest, the first GPU in the specified index list will be used as
   the fallback.
 
