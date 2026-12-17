@@ -158,7 +158,7 @@ Note that macOS (Apple Silicon) packages are available from `conda-forge
 
 Additional requirements: Python (3.x), pip, setuptools, Cython, scipy
 
-.. code-block:: python
+.. code-block:: bash
 
    cd build/linux
    ./autogen.sh
@@ -180,7 +180,7 @@ Using the Visual Studio IDE:
 
 1. Set the environment variable MATLAB_ROOT to your MATLAB install
    location.
-2. Open ``build\msvc\astra_vc14.sln`` in Visual Studio.
+2. Open ``build\msvc\astra.sln`` in Visual Studio.
 3. Select the appropriate solution configuration (typically Release_CUDA|x64).
 4. Build the solution.
 5. Install by copying AstraCuda64.dll and all .mexw64 files from
@@ -223,35 +223,34 @@ CUDA toolkit of desired version(s).
 1. Activate conda: ``C:\tools\miniconda3\condabin\activate.bat``
 2. Activate VS Build Tools:
 
-.. code-block:: bash
+.. code-block:: bat
 
   "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64 10.0.22621.0 -vcvars_ver=14.1
 
 3. Change to ``astra-toolbox\build\conda`` directory
 4. Build libastra packages, skipping the testing phase:
 
-.. code-block:: bash
+.. code-block:: bat
 
    conda build -m libastra\win64_build_config.yaml -c nvidia --no-test libastra
 
 5. Build and test astra-toolbox packages:
 
-.. code-block:: bash
+.. code-block:: bat
 
-   conda build -m astra-toolbox\win64_build_config.yaml -c nvidia --no-test astra-toolbox
+   conda build -m astra-toolbox\win64_build_config.yaml -c nvidia astra-toolbox
 
 6. Test the previously built libastra packages:
 
-.. code-block:: bash
+.. code-block:: bat
 
-   conda build -c nvidia --test C:\tools\miniconda3\conda-bld\win-64\libastra*.tar.bz2
+   conda build -c nvidia --test C:\tools\miniconda3\conda-bld\win-64\libastra*.conda
 
 
 Testing your installation
 -------------------------
 
-To perform a (very) basic test of your ASTRA installation in Python, you can run the following
-command:
+To test your ASTRA installation, run the following command in Python or MATLAB:
 
 .. tabs::
   .. group-tab:: Python

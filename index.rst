@@ -59,8 +59,8 @@ Install
    .. group-tab:: MATLAB
 
       On Windows, we provide precompiled binaries on the `downloads page <downloads/index.html>`_.
-      On Linux and macOS, the toolbox  needs to be built from source using the
-      `build instructions <docs/install.html#linux-from-source>`_.
+      Build from source on `Linux <docs/install.html#linux-from-source>`_ or
+      `macOS <docs/install.html#macos-from-source>`_.
 
 
 Latest News
