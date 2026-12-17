@@ -58,8 +58,9 @@ Configuration options
       filter types.
 
   * - *option.FilterSinogramId*
-    - The `data object ID <../concepts.html#data>`_ of the filter data for
-      'projection', 'sinogram', 'rprojection' and 'rsinogram' filter types.
+    - The 2D projection data object ID for 'projection', 'sinogram',
+      'rprojection' and 'rsinogram' filters. See :ref:`custom-filter-data`
+      for the required array shapes.
 
 
 Example

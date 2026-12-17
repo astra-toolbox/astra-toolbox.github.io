@@ -362,3 +362,42 @@ info
       astra_mex_matrix('info')
 
 Print basic information about all allocated sparse matrix objects.
+
+
+.. _custom-filter-data:
+
+Custom filters
+--------------
+
+For 2D reconstruction with :doc:`algs/FBP` or :doc:`algs/FBP_CUDA` and 3D
+reconstruction with :doc:`algs/FDK_CUDA`, store the filter coefficients in a
+:doc:`2D projection data object <data2d>`. Set ``option.FilterSinogramId`` to
+its ID and choose ``option.FilterType`` according to how the filters are shared:
+
+* ``'projection'`` or ``'rprojection'``: one filter for all angles, with shape
+  ``(1, width)``.
+* ``'sinogram'`` or ``'rsinogram'``: one filter per angle, with shape
+  ``(n_angles, width)``.
+
+In 3D, FDK applies the same filter to every detector row at a given angle.
+For example, with 180 angles and a detector of 256 rows by 384 columns, a
+separate Fourier filter for each angle requires an array of shape ``(180, 513)``.
+
+For Fourier filters (``'projection'`` and ``'sinogram'``), let :math:`N` be the
+number of detector elements in 2D or detector columns in 3D. The required width is
+
+.. math::
+
+   \mathrm{width} = 2^{\lceil \log_2 N \rceil} + 1.
+
+For real-space filters (``'rprojection'`` and ``'rsinogram'``), the width is the
+number of filter samples.
+
+.. versionchanged:: 2.6
+
+   The Python helper :func:`astra.creators.create_reconstruction` for 2D
+   reconstruction now uses the shape of the ``filterData`` NumPy array to create
+   the filter data object. Previously, it assumed one Fourier filter per angle.
+   You can now pass either of the 2D shapes above or a 1D array of shape
+   ``(width,)`` for a shared filter. Set ``filterType`` to the corresponding
+   filter type. For 3D FDK, continue to use ``option.FilterSinogramId``.
