@@ -1,5 +1,6 @@
 Python API reference
 ====================
+
 .. toctree::
    :maxdepth: 4
 
@@ -12,6 +13,8 @@ Python API reference
    creators
    functions
    operator
+   scipy
+   solvers
    plugins
    matlab
    astra

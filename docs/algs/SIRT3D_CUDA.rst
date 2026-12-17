@@ -7,6 +7,8 @@ returns the reconstruction after a specified number of SIRT iterations.
 
 Supported geometries: all 3D geometries.
 
+For data larger than GPU memory, see :func:`astra.solvers.SIRT` in Python.
+
 Configuration options
 ---------------------
 

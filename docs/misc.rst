@@ -27,6 +27,14 @@ In case the data size is so large that it doesn't fit into the GPU memory, ASTRA
 automatically split and process the data in subsets. This functionality is only
 available for FP3D_CUDA, BP3D_CUDA and FDK_CUDA algorithms.
 
+.. versionchanged:: 2.6
+
+   Fix memory estimation with externally allocated GPU tensors. This enables automatic
+   splitting of such data when it doesn't fit in GPU memory.
+
+For iterative reconstruction in Python, see :doc:`/apiref/solvers`. These solvers
+use the automatic splitting of the 3D forward and backprojection operations.
+
 .. tip::
 
   Other GPU libraries, such as PyTorch, often allocate more GPU memory than

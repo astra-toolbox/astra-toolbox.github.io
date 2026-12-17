@@ -12,6 +12,8 @@ iterations may yield different results from running it 2N iterations at once.
 
 Supported geometries: all 3D geometries.
 
+For data larger than GPU memory, see :func:`astra.solvers.CGLS` in Python.
+
 Configuration options
 ---------------------
 
