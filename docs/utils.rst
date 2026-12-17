@@ -196,8 +196,8 @@ Convert geometry to vector representation
 
       proj_geom_vec = astra_geom_2vec(proj_geom);
 
-Convert a projection geometry of type fanflat, cone, or parallel3d into
-an equivalent geometry of type fanflat_vec, cone_vec, or parallel3d_vec,
+Convert a projection geometry of type parallel, fanflat, cone, or parallel3d into
+an equivalent geometry of type parallel_vec, fanflat_vec, cone_vec, or parallel3d_vec,
 respectively.
 
 Geometry post-alignment
