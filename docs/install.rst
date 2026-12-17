@@ -6,6 +6,10 @@ Windows/Linux, using conda for Python packages
 
 Requirements: `conda <https://conda.io/>`__ Python environment, with 64-bit Python 3.9-3.13.
 
+.. warning::
+   CUDA 13 packages no longer support GTX 9* and 10* GPUs. Make sure to use CUDA 12
+   packages for them.
+
 We provide packages for the ASTRA Toolbox in the ``astra-toolbox`` channel for the conda package
 manager. We depend on CUDA packages available from the ``nvidia`` channel. To install ASTRA into
 the current conda environment, run:
@@ -63,7 +67,7 @@ environment with a full set of dependencies can be created with:
 
 .. code-block:: bash
 
-   conda create -n astra-build automake libtool gxx cuda-minimal-build libcufft-dev python cython scipy -c conda-forge
+   conda create -n astra-build automake libtool gxx cuda-minimal-build libcufft-dev python pip cython scipy -c conda-forge
 
 You can then do ``conda activate astra-build`` and use ``--with-cuda=$CONDA_PREFIX`` in the build
 configuration.
@@ -102,7 +106,7 @@ the Octave development package to be installed (e.g., liboctave-dev on Ubuntu).
 For Python
 ^^^^^^^^^^
 
-Additional requirements: Python (3.x), setuptools, Cython, SciPy
+Additional requirements: Python (3.x), pip, setuptools, Cython, SciPy
 
 .. code-block:: bash
 
@@ -169,11 +173,16 @@ Additional requirements: Python (3.x), pip, setuptools, Cython, SciPy
    make install
 
 
-Windows, from source using Visual Studio 2017
----------------------------------------------
+Windows, from source using Visual Studio
+----------------------------------------
 
-Requirements: Visual Studio 2017 (full or community), CUDA (11.0 or higher), MATLAB (R2012a or
-higher) and/or Python 3.x + setuptools + Cython + SciPy.
+Requirements: Visual Studio with the "Desktop development with C++" workload, the
+Windows SDK, CUDA (11.0 or higher), MATLAB (R2012a or higher) and/or Python 3.x
+with setuptools, Cython and SciPy.
+
+The batch scripts in ``build\msvc`` default to Visual Studio 2022 and Windows SDK
+10.0.26100.0. Set ``B_VCVARS_PATH`` and ``B_WINSDK_VERSION`` in ``build_env.bat``
+to match your installation.
 
 Using the Visual Studio IDE:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -213,19 +222,25 @@ Requirements: `podman <https://github.com/containers/podman>`__ and `buildah <ht
 Windows
 ^^^^^^^
 
-Requirements: conda-build, git,
-`Visual Studio 2017 <https://community.chocolatey.org/packages/visualstudio2017community>`__
-with `Build Tools <https://community.chocolatey.org/packages/visualstudio2017buildtools>`__
-and `Native Desktop workload <https://community.chocolatey.org/packages/visualstudio2017-workload-nativedesktop>`__,
-`Windows SDK version 10.0.22621.2 <https://community.chocolatey.org/packages/windows-sdk-11-version-22H2-all>`__,
-CUDA toolkit of desired version(s).
+Requirements: conda-build, Git, the CUDA Toolkit and the Visual Studio Build Tools
+with the Desktop development with C++ workload. The Windows conda recipes use:
+
+* CUDA 11 and 12: `Visual Studio 2017 <https://community.chocolatey.org/packages/visualstudio2017community>`__
+  with `Build Tools <https://community.chocolatey.org/packages/visualstudio2017buildtools>`__,
+  the `C++ workload <https://community.chocolatey.org/packages/visualstudio2017-workload-nativedesktop>`__
+  and `Windows SDK 10.0.22621.2 <https://community.chocolatey.org/packages/windows-sdk-11-version-22H2-all>`__.
+* CUDA 13: `Visual Studio 2022 <https://community.chocolatey.org/packages/visualstudio2022community>`__
+  with `Build Tools <https://community.chocolatey.org/packages/visualstudio2022buildtools>`__,
+  the `C++ workload <https://community.chocolatey.org/packages/visualstudio2022-workload-nativedesktop>`__
+  and Windows SDK 10.0.26100.0.
 
 1. Activate conda: ``C:\tools\miniconda3\condabin\activate.bat``
-2. Activate VS Build Tools:
+2. If necessary, activate the Visual Studio Build Tools for your CUDA version.
+   For example, with Visual Studio 2022 and Windows SDK 10.0.26100.0:
 
 .. code-block:: bat
 
-  "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64 10.0.22621.0 -vcvars_ver=14.1
+   "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64 10.0.26100.0
 
 3. Change to ``astra-toolbox\build\conda`` directory
 4. Build libastra packages, skipping the testing phase:
