@@ -89,11 +89,11 @@ Example
       cfg['option'] = {'ProjectionOrder': 'custom'}
       # Set projection order to 0, 5, 10, ..., 175, 1, 6, 11, ..., 176, 2, 7, ...
       cfg['option']['ProjectionOrderList'] = np.concatenate([
-          np.arange(0, 5, N_ANGLES),
-          np.arange(1, 5, N_ANGLES),
-          np.arange(2, 5, N_ANGLES),
-          np.arange(3, 5, N_ANGLES),
-          np.arange(4, 5, N_ANGLES)
+          np.arange(0, N_ANGLES, 5),
+          np.arange(1, N_ANGLES, 5),
+          np.arange(2, N_ANGLES, 5),
+          np.arange(3, N_ANGLES, 5),
+          np.arange(4, N_ANGLES, 5)
       ])
       algorithm_id = astra.algorithm.create(cfg)
 

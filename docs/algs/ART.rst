@@ -31,7 +31,7 @@ Configuration options
 
   * - *option.RayOrderList*
     - Required if option.RayOrder = 'custom', ignored otherwise. An 1D array
-      containing the custom order in which the projections are used.
+      of alternating zero-based projection and detector indices, one pair per ray.
 
   * - *option.MinConstraint*
     - If specified, all values below MinConstraint will be set to MinConstraint.
@@ -82,9 +82,9 @@ Example
       cfg['ProjectionDataId'] = sinogram_id
       cfg['ReconstructionDataId'] = recon_id
       cfg['option'] = {'RayOrder':  'custom'}
-      # Set ray order to a random permutation (equivalent to cfg['option']['RayOrder'] = 'random')
+      # Set ray order to a random permutation
       full_ray_list = np.stack(np.meshgrid(range(N_ANGLES), range(N))).reshape(2, -1).T
-      cfg['option']['ray_order_list'] = np.random.permutation(full_ray_list).flatten()
+      cfg['option']['RayOrderList'] = np.random.permutation(full_ray_list).flatten()
       algorithm_id = astra.algorithm.create(cfg)
 
       astra.algorithm.run(algorithm_id, 3 * sinogram.size)
@@ -123,11 +123,11 @@ Example
       cfg.ProjectionDataId = sinogram_id;
       cfg.ReconstructionDataId = recon_id;
       cfg.option.RayOrder = 'custom';
-      % Set ray order to a random permutation (equivalent to cfg.option.RayOrder = 'random')
+      % Set ray order to a random permutation
       [p, q] = meshgrid(0:(N_ANGLES-1), 0:(N-1));
       ray_order_list = [p(:) q(:)];
       ray_order_list = ray_order_list(randperm(numel(p)), :);
-      cfg.option.ray_order_list = ray_order_list;
+      cfg.option.RayOrderList = reshape(ray_order_list.', 1, []);
       algorithm_id = astra_mex_algorithm('create', cfg);
 
       astra_mex_algorithm('iterate', algorithm_id, 3 * numel(p));
