@@ -139,8 +139,9 @@ Compute projection data from a 3D volume and the given geometry, using a GPU.
 
 The input may either be an `astra.data3d/astra_mex_data3d <data3d.html>`_ ID for
 a volume data object of the right volume geometry, or a matrix directly
-containing the object data. In the latter case, it must be of size (x, y, z) as
-defined in the volume geometry. It must be of class single, double or logical.
+containing the object data. The array shape must be ``(n_slices, n_rows, n_cols)``
+in Python or ``(n_cols, n_rows, n_slices)`` in MATLAB. See the
+`3D data requirements <data3d.html#create>`_.
 
 In its one output argument form, returns a newly allocated
 `astra.data3d/astra_mex_data3d <data3d.html>`_ ID containing the projection
@@ -170,10 +171,10 @@ a GPU.
 
 The input may either be an `astra.data3d/astra_mex_data3d <data3d.html>`_ ID for
 a projection data object of the right projection geometry, or a matrix directly
-containing the projection data. In the latter case, it must be of size (u,
-#angles, v), where u is the number of columns of the detector and v the number
-of rows as defined in the projection geometry. It must be of class single,
-double or logical.
+containing the projection data. The array shape must be
+``(det_row_count, n_angles, det_col_count)`` in Python or
+``(det_col_count, n_angles, det_row_count)`` in MATLAB. See the
+`3D data requirements <data3d.html#create>`_.
 
 In its one output argument form, returns a newly allocated
 `astra.data3d/astra_mex_data3d <data3d.html>`_ ID of the object containing the
